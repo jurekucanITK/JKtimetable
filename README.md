@@ -14,6 +14,8 @@ Pri vsakem predmetu izbereš svojo skupino za vaje, aplikacija pa prikaže samo 
 ## Kako deluje
 
 GitHub Actions dvakrat na dan prenese iCal datoteko urnika iz Wise Timetable in jo shrani v `data/urnik.ics`.
+Wise je zaščiten z Anubisom; skripta `scripts/fetch.mjs` najprej poskusi navaden prenos, če ga Anubis
+zavrne, pa odpre stran v headless Chromiumu (Playwright), ki reši izziv, in nato prenese datoteko.
 GitHub Pages objavi aplikacijo, ki to datoteko prebere in prikaže v brskalniku. Izbrane skupine se hranijo
 lokalno na napravi.
 
@@ -25,7 +27,7 @@ lokalno na napravi.
    ```
    https://www.wise-tt.com/web/<šola>/reports?g=<ID>&lang=sl&format=ics
    ```
-3. **Vpiši povezavo** v [`.github/workflows/fetch.yml`](.github/workflows/fetch.yml) namesto obstoječe.
+3. **Vpiši povezavo** v [`.github/workflows/fetch.yml`](.github/workflows/fetch.yml) (spremenljivka `ICS_URL`) namesto obstoječe.
 4. *Settings → Actions → General → Workflow permissions* → **Read and write permissions** → Save.
 5. *Actions → Posodobi urnik → Run workflow* — prvi prenos urnika. Preveri, da se zaključi brez napak.
    Nato se urnik posodablja samodejno.
@@ -63,6 +65,7 @@ Datoteke:
 | `sw.js` | service worker za delovanje brez povezave |
 | `manifest.json`, `icons/` | podatki za namestitev in ikone |
 | `.github/workflows/fetch.yml` | samodejni prenos urnika |
+| `scripts/fetch.mjs` | prenos iCal skozi Anubis (po potrebi s headless brskalnikom) |
 | `data/urnik.ics` | zadnji preneseni urnik |
 
 Po spremembi kode povečaj številko v `CACHE` v `sw.js` (npr. `jktimetable-v2` → `jktimetable-v3`),
